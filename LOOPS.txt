@@ -1,0 +1,215 @@
+WATERCONS – Water Consumption
+
+import java.util.Scanner;
+public class WATERCONS {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+
+        while(t-- > 0) {
+            int x = sc.nextInt();
+            if(x >= 2000)
+                System.out.println("YES");
+            else
+                System.out.println("NO");
+        }
+    }
+}
+
+NONNEGPROD – Non-Negative Product
+
+import java.util.Scanner;
+public class NONNEGPROD {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+
+        while(t-- > 0) {
+            int n = sc.nextInt();
+            int negativeCount = 0;
+
+            for(int i = 0; i < n; i++) {
+                int x = sc.nextInt();
+                if(x < 0)
+                    negativeCount++;
+            }
+
+            if(negativeCount % 2 == 0)
+                System.out.println("YES");
+            else
+                System.out.println("NO");
+        }
+    }
+}
+
+AMBIDEXTROUS – I Can Use Both Hands!
+
+import java.util.Scanner;
+public class AMBIDEXTROUS {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+
+        while(t-- > 0) {
+            int l = sc.nextInt();
+            int r = sc.nextInt();
+            int a = sc.nextInt();
+
+            int min = Math.min(l, r);
+            int max = Math.max(l, r);
+
+            int diff = max - min;
+
+            if(a <= diff)
+                min += a;
+            else {
+                a -= diff;
+                min = max + a / 2;
+            }
+
+            System.out.println(min * 2);
+        }
+    }
+}
+
+STOCKMARKET – Chef and Stocks
+
+import java.util.Scanner;
+public class STOCKMARKET {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+
+        while(t-- > 0) {
+            int s = sc.nextInt();
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+
+            double finalPrice = s + (s * c / 100.0);
+
+            if(finalPrice >= a && finalPrice <= b)
+                System.out.println("YES");
+            else
+                System.out.println("NO");
+        }
+    }
+}
+
+DIGARR – Rearranging digits to get a multiple of 5
+
+import java.util.Scanner;
+public class DIGARR {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+
+        while(t-- > 0) {
+            String n = sc.next();
+            if(n.contains("0") || n.contains("5"))
+                System.out.println("YES");
+            else
+                System.out.println("NO");
+        }
+    }
+}
+
+THREEQ – The Old Saint And Three Questions
+
+import java.util.Scanner;
+public class THREEQ {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+
+        while(t-- > 0) {
+            int yesCount = 0;
+
+            for(int i = 0; i < 3; i++) {
+                int x = sc.nextInt();
+                if(x == 1)
+                    yesCount++;
+            }
+
+            if(yesCount >= 2)
+                System.out.println("YES");
+            else
+                System.out.println("NO");
+        }
+    }
+}
+
+Max element in the array
+
+import java.util.Scanner;
+public class MaxElement {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        int max = Integer.MIN_VALUE;
+
+        for(int i = 0; i < n; i++) {
+            int x = sc.nextInt();
+            if(x > max)
+                max = x;
+        }
+
+        System.out.println(max);
+    }
+}
+
+Right-angled triangle pattern 1
+
+import java.util.Scanner;
+public class RightTriangle1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        for(int i = 1; i <= n; i++) {
+            for(int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+Right-angled triangle pattern 2
+
+import java.util.Scanner;
+public class RightTriangle2 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        for(int i = n; i >= 1; i--) {
+            for(int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+Hollow rectangle pattern
+
+import java.util.Scanner;
+public class HollowRectangle {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int rows = sc.nextInt();
+        int cols = sc.nextInt();
+
+        for(int i = 1; i <= rows; i++) {
+            for(int j = 1; j <= cols; j++) {
+                if(i == 1 || i == rows || j == 1 || j == cols)
+                    System.out.print("* ");
+                else
+                    System.out.print("  ");
+            }
+            System.out.println();
+        }
+    }
+}
